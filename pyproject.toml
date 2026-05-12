@@ -1,0 +1,24 @@
+[project]
+name = "diffusion-from-scratch"
+version = "0.1.0"
+description = "A clean DDPM implementation in PyTorch, built for learning."
+requires-python = ">=3.9"
+
+dependencies = [
+    "torch>=2.0",
+    "torchvision>=0.15",
+    "transformers>=4.30",
+    "pyyaml>=6.0",
+    "tqdm>=4.60",
+    "pillow>=9.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+include = ["diffusion*"]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"

@@ -1,0 +1,57 @@
+# ─────────────────────────────────────────────
+#  DDPM Default Configuration
+# ─────────────────────────────────────────────
+
+# ── Model ────────────────────────────────────
+model:
+  in_channels: 3              # 1 for grayscale (MNIST), 3 for RGB
+  out_channels: 3
+  base_channels: 64           # First conv output channels
+  channel_mults: [1, 2, 4]    # Multipliers for each resolution level
+  num_res_blocks: 2           # Residual blocks per resolution level
+  attention_resolutions: [2]  # Apply attention at these down-sample indices (0-indexed)
+  time_emb_dim: 256           # Dimension of the sinusoidal time embedding
+  dropout: 0.1
+  context_dim: 512             # CLIP ViT-B/32 hidden size (0 = unconditional)
+  cfg_dropout: 0.1             # Probability of dropping text for CFG training
+
+# ── Diffusion ────────────────────────────────
+diffusion:
+  num_timesteps: 1000
+  beta_schedule: "linear"     # "linear" or "cosine"
+  beta_start: 0.0001
+  beta_end: 0.02
+
+# ── Hybrid Noise (FFT) ──────────────────────
+# Set fft_weight > 0 to blend structured (frequency-domain) noise with
+# Gaussian noise during forward diffusion.  fft_weight = 0 (default)
+# means pure Gaussian — identical to standard DDPM.
+hybrid_noise:
+  fft_weight: 0.0             # Blend weight [0.0 = pure Gaussian, 1.0 = pure FFT]
+  fft_low_cut: 0.1            # Band-pass lower cutoff (normalised frequency)
+  fft_high_cut: 0.8           # Band-pass upper cutoff (normalised frequency)
+
+# ── Data ─────────────────────────────────────
+data:
+  dataset: "cifar10"           # "mnist" or "cifar10"
+  image_size: 32              # Resize target (28 for MNIST, 32 for CIFAR-10)
+  batch_size: 64
+  num_workers: 2
+
+# ── Training ─────────────────────────────────
+training:
+  epochs: 10
+  learning_rate: 0.0002
+  weight_decay: 0.0
+  log_interval: 100           # Print loss every N steps
+  save_interval: 1            # Save checkpoint every N epochs
+  checkpoint_dir: "checkpoints"
+
+# ── Sampling ─────────────────────────────────
+sampling:
+  num_samples: 16
+  output_dir: "outputs"
+  cfg_scale: 7.5               # Classifier-free guidance scale
+
+# ── Device ───────────────────────────────────
+device: "auto"                # "auto", "cuda", or "cpu"

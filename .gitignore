@@ -1,0 +1,11 @@
+checkpoints/
+outputs/
+data/
+*.egg-info/
+__pycache__/
+*.pyc
+.env
+.venv
+venv/
+env/
+.vscode/
